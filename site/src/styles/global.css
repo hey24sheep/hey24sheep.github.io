@@ -229,7 +229,7 @@ section[id] { scroll-margin-top: 84px; }
 .loot-shelf li { list-style: none; display: grid; }
 .loot-count { align-self: center; font-size: 13px; color: var(--muted); }
 .loot-shelf .locked { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 12px; border: 2px dashed var(--line-2); color: var(--faint); font-family: var(--pixel); font-size: 12px; }
-.loot-shelf .got { display: none; align-items: center; justify-content: center; min-height: 36px; padding: 4px 12px; text-align: center; border: 2px solid var(--c); color: var(--c); font-weight: 600; }
+.loot-shelf .got { display: none; align-items: center; justify-content: center; min-height: 36px; padding: 4px 12px; text-align: center; text-wrap: balance; border: 2px solid var(--c); color: var(--c); font-weight: 600; }
 .loot-shelf [data-got] .locked { display: none; }
 .loot-shelf [data-got] .got { display: inline-flex; }
 .game-help { margin: 0; font-family: var(--pixel); font-size: 12px; color: var(--faint); }
