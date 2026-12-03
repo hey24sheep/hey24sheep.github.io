@@ -42,7 +42,7 @@ section[id] { scroll-margin-top: 84px; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--text); }
 .p1 { padding: 3px 8px; background: var(--pink); color: var(--bg); font-weight: 700; }
 .hud-links { display: flex; gap: 24px; }
-.hud-links a { color: var(--muted); white-space: nowrap; }
+.hud-links a { padding-block: 4px; color: var(--muted); white-space: nowrap; }
 .hud-links a:hover { color: var(--text); }
 .hud-stats { display: flex; gap: 18px; color: var(--muted); white-space: nowrap; }
 @media (max-width: 719px) {
@@ -50,6 +50,7 @@ section[id] { scroll-margin-top: 84px; }
   .hud-inner { flex-wrap: wrap; font-size: 13px; }
   .hud-links { order: 3; width: 100%; gap: 20px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
 }
+@media (max-width: 359px) { .hud-links { gap: 12px; } }
 
 /* Shared bits */
 .box { background: rgba(20, 10, 46, 0.88); border: 3px solid var(--line-2); padding: 18px; }
@@ -73,10 +74,10 @@ section[id] { scroll-margin-top: 84px; }
   background-size: 520px 180px;
 }
 .title::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 3; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.16) 0 2px, transparent 2px 4px); }
-.title-head { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: clamp(28px, 5vw, 56px) 16px 8px; text-align: center; }
+.title-head { container-type: inline-size; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: clamp(28px, 5vw, 56px) 16px 8px; text-align: center; }
 .presents { margin: 0; font-size: 14px; color: var(--pink); }
 .wordmark {
-  margin: 0; font-family: var(--pixel); font-weight: 700; font-size: clamp(38px, 10.5vw, 132px); line-height: 1; letter-spacing: 0.02em;
+  margin: 0; font-family: var(--pixel); font-weight: 700; font-size: clamp(38px, 10.5vw, 132px); font-size: clamp(24px, 11.2cqi, 132px); line-height: 1; letter-spacing: 0.02em;
   text-shadow: 0.03em 0.03em 0 var(--pink), 0.06em 0.06em 0 var(--line-2), 0.09em 0.09em 0 var(--shadow);
 }
 .wordmark .n { color: var(--gold); }
@@ -282,6 +283,7 @@ section[id] { scroll-margin-top: 84px; }
 .foot a { color: var(--muted); }
 .foot a:hover { color: var(--text); }
 .foot-links { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.foot-links a { padding-block: 3px; margin-block: -3px; }
 .foot .text { color: var(--text); }
 
 @keyframes blink { 50% { opacity: 0; } }
