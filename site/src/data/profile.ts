@@ -66,11 +66,26 @@ export const bioShort = bio.replace(/^I['’]m [^.]+\.\s*/, '') || bio;
 export { handle };
 
 type Row = Record<string, { text: string; links: Link[] }>;
-function table(re: RegExp): Row[] {
-  const t = section(re).find((x): x is Tokens.Table => x.type === 'table');
-  if (!t) return [];
-  const keys = t.header.map((h) => text(h.tokens).trim().toLowerCase());
-  return t.rows.map((row) => Object.fromEntries(row.map((cell, i) => [keys[i], { text: text(cell.tokens).trim(), links: links(cell.tokens) }])));
+// A section's items: a table (keyed by its column names) or bullets "**[Name](url)** · Role — About (status)".
+function rows(re: RegExp): Row[] {
+  const ts = section(re);
+  const t = ts.find((x): x is Tokens.Table => x.type === 'table');
+  if (t) {
+    const keys = t.header.map((h) => text(h.tokens).trim().toLowerCase());
+    return t.rows.map((row) => Object.fromEntries(row.map((cell, i) => [keys[i], { text: text(cell.tokens).trim(), links: links(cell.tokens) }])));
+  }
+  const list = ts.find((x): x is Tokens.List => x.type === 'list');
+  return (list?.items ?? []).map((li) => {
+    const [, name, role = '', about = '', status = ''] = text(li.tokens).trim()
+      .match(/^(.+?)(?:\s+·\s+(.+?))?(?:\s+[—–]\s+(.+?))?(?:\s*\(([^)]+)\))?$/)!;
+    const cell = (s: string, l: Link[] = []) => ({ text: s.trim(), links: l });
+    return {
+      project: cell(name, links(li.tokens).filter((l) => l.label === name.trim())),
+      role: cell(role),
+      about: cell(about),
+      status: cell(status.charAt(0).toUpperCase() + status.slice(1)),
+    };
+  });
 }
 
 // Live GitHub stats (needs network at build time; CI passes GITHUB_TOKEN).
@@ -106,7 +121,7 @@ const host = (url: string) => {
 };
 
 // Inventory
-const oss: Item[] = table(/open source/i).map((r) => {
+const oss: Item[] = rows(/open source/i).map((r) => {
   const main = r.project?.links[0];
   const repo = main ? repoFor(main.url) : undefined;
   const stars = repo?.stargazers_count ?? -1;
@@ -134,9 +149,9 @@ const projectRow = (r: Row, rarity: (role: string) => Rarity): Item => {
     links: (name?.links ?? []).map((l) => ({ label: host(l.url), url: l.url })),
   };
 };
-const mine = table(/saas|apps|companies|my projects|ventures/i).map((r) => projectRow(r, (role) => (/founder/i.test(role) ? 'Unique' : 'Common')));
-const corp = table(/corporate|work|experience/i).map((r) => projectRow(r, () => 'Guild'));
-if (!oss.length && !mine.length && !corp.length) fail('no SaaS / Open Source / Work tables found');
+const mine = rows(/saas|apps|companies|my projects|ventures/i).map((r) => projectRow(r, (role) => (/founder/i.test(role) ? 'Unique' : 'Common')));
+const corp = rows(/corporate|work|experience/i).map((r) => projectRow(r, () => 'Guild'));
+if (!oss.length && !mine.length && !corp.length) fail('no SaaS / Open Source / Work sections found');
 
 export const inventory: Group[] = [
   { id: 'mine', label: 'SaaS / Apps / Companies', hint: 'SaaS, apps and companies I built', items: mine },
@@ -178,14 +193,16 @@ for (const t of section(/hats/i)) {
 if (!hatDrafts.length) fail('missing the "## … hats" section with "### Name · Class" hats');
 export const hats: Hat[] = hatDrafts.map((h) => ({ ...(HAT_STYLES[h.name.toLowerCase()] ?? DEFAULT_HAT), ...h }));
 
-// Links ("Reach me") and contact.
-export const allLinks = section(/reach|contact|links/i).flatMap((t) => (t.type === 'paragraph' ? links((t as Tokens.Paragraph).tokens) : []));
+// Links (the badges under the bio and "Reach me", without repeats) and contact.
+const isExternal = (url: string) => { try { return /^https?:$/.test(new URL(url).protocol) && new URL(url).hostname !== new URL(site.url).hostname; } catch { return false; } };
+const introLinks = introParas.filter(isLinkRow).flatMap((p) => links(p.tokens)).filter((l) => l.url.startsWith('mailto:') || isExternal(l.url));
+const reachLinks = section(/reach|contact|links/i).flatMap((t) => (t.type === 'paragraph' ? links((t as Tokens.Paragraph).tokens) : []));
+export const allLinks = [...introLinks, ...reachLinks].filter((l, i, all) => all.findIndex((x) => x.url === l.url) === i);
 const byLabel = (re: RegExp) => allLinks.find((l) => re.test(l.label));
 const mail = allLinks.find((l) => l.url.startsWith('mailto:'));
 export const email = mail?.url.replace(/^mailto:/, '') || site.email;
 export const contactHref = mail?.url ?? (site.email ? `mailto:${site.email}` : byLabel(/linkedin/i)?.url ?? site.url);
 export const partyLinks = [/linkedin/i, /github/i, /discord/i, /twitch/i].map(byLabel).filter((l): l is Link => !!l);
-const isExternal = (url: string) => { try { return /^https?:$/.test(new URL(url).protocol) && new URL(url).hostname !== new URL(site.url).hostname; } catch { return false; } };
 export const footerLinks = allLinks.filter((l) => !partyLinks.includes(l) && isExternal(l.url));
 export const sameAs = allLinks.filter((l) => isExternal(l.url)).map((l) => l.url);
 export const signoff = text(paragraphs(sections.at(-1)?.tokens ?? []).find((p) => p.tokens.length === 1 && p.tokens[0].type === 'em')?.tokens) || 'Stay smart, stay creative';
