@@ -221,12 +221,15 @@ section[id] { scroll-margin-top: 84px; }
   .game-panel-title { font-size: 16px; }
   .game-panel p { font-size: 14px; }
 }
-.loot-shelf { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.loot-shelf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 720px) { .loot-shelf { grid-template-columns: repeat(var(--md), minmax(0, 1fr)); } }
+/* One row while locked; unlocked names need the wider cells of two rows. */
+@media (min-width: 1100px) { .loot-shelf:not(:has([data-got])) { grid-template-columns: repeat(var(--lg), minmax(0, 1fr)); } }
 .loot-shelf ul { display: contents; }
-.loot-shelf li { list-style: none; }
-.loot-count { margin-right: 4px; font-size: 13px; color: var(--muted); }
-.loot-shelf .locked { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border: 2px dashed var(--line-2); color: var(--faint); font-family: var(--pixel); font-size: 12px; }
-.loot-shelf .got { display: none; align-items: center; min-height: 36px; padding: 0 12px; border: 2px solid var(--c); color: var(--c); font-weight: 600; }
+.loot-shelf li { list-style: none; display: grid; }
+.loot-count { align-self: center; font-size: 13px; color: var(--muted); }
+.loot-shelf .locked { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 12px; border: 2px dashed var(--line-2); color: var(--faint); font-family: var(--pixel); font-size: 12px; }
+.loot-shelf .got { display: none; align-items: center; justify-content: center; min-height: 36px; padding: 4px 12px; text-align: center; border: 2px solid var(--c); color: var(--c); font-weight: 600; }
 .loot-shelf [data-got] .locked { display: none; }
 .loot-shelf [data-got] .got { display: inline-flex; }
 .game-help { margin: 0; font-family: var(--pixel); font-size: 12px; color: var(--faint); }

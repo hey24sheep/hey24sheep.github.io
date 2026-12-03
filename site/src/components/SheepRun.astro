@@ -35,13 +35,13 @@ const gameData = { hats: hats.map(({ name, h, H, art, perk }) => ({ name, h, H, 
       <button type="button" class="game-btn" data-resume>Resume</button>
     </div>
   </div>
-  <div class="loot-shelf">
+  <div class="loot-shelf" style={`--md:${Math.ceil((gameLoot.length + 1) / 2)};--lg:${gameLoot.length + 1}`}>
     <span class="loot-count px">Loot <b data-loot-count>0</b>/{gameLoot.length}</span>
     <ul>
       {gameLoot.map((l) => (
         <li data-loot={l.id} style={`--c:${l.color}`}>
           <span class="locked">??? · {l.at} pts</span>
-          <a class="got" href={l.url}>{l.name}</a>
+          <a class="got" href={l.url}>{l.name.split(/(?<=[_-])/).flatMap((s, i) => (i ? [<wbr />, s] : [s]))}</a>
         </li>
       ))}
     </ul>
