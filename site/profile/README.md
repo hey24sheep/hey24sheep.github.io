@@ -21,7 +21,7 @@
 
 I'm **Heyramb Narayan Goyal**, a technical architect. I design cloud systems, lead engineering teams and still ship the code.
 
-![Experience](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhey24sheep.com%2Fstats.json&query=%24.experience&label=experience&style=for-the-badge&color=2B1B5A&labelColor=140A2E) [![hey24sheep.com](https://img.shields.io/badge/hey24sheep.com-1CBDF5?style=for-the-badge&logo=googlechrome&logoColor=white)](https://hey24sheep.com) [![Email](https://img.shields.io/badge/Email-FF7AA2?style=for-the-badge&logo=gmail&logoColor=white)](mailto:hey24sheep@gmail.com) [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logoColor=white)](https://linkedin.com/in/hey24sheep) [![Play Sheep Run](https://img.shields.io/badge/%E2%96%B6_Play_Sheep_Run-F2C14E?style=for-the-badge)](https://hey24sheep.com/#play)
+![Experience](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhey24sheep.com%2Fstats.json&query=%24.experience&label=experience&style=for-the-badge&color=2B1B5A&labelColor=140A2E) [![hey24sheep.com](https://img.shields.io/badge/hey24sheep.com-2B1B5A?style=for-the-badge&logo=googlechrome&logoColor=1CBDF5)](https://hey24sheep.com) [![Email](https://img.shields.io/badge/Email-2B1B5A?style=for-the-badge&logo=gmail&logoColor=FF7AA2)](mailto:hey24sheep@gmail.com) [![LinkedIn](https://img.shields.io/badge/LinkedIn-2B1B5A?style=for-the-badge&logoColor=white)](https://linkedin.com/in/hey24sheep) [![Play Sheep Run](https://img.shields.io/badge/%E2%96%B6_Play_Sheep_Run-F2C14E?style=for-the-badge)](https://hey24sheep.com/#play)
 
 </div>
 
