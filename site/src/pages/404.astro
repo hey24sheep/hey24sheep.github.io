@@ -10,4 +10,8 @@ import Sheep from '../components/Sheep.astro';
     <p class="muted" style="margin:0">The page you're looking for got eaten by a bug.</p>
     <a class="btn-gold" href="/">▸ Back to the title screen</a>
   </main>
+  <script is:inline>
+    // Pages are built as page.html, which GitHub Pages serves only without a trailing slash: retry "/page/" as "/page".
+    if (location.pathname.length > 1 && location.pathname.endsWith('/')) location.replace(location.pathname.replace(/\/+$/, '') + location.search + location.hash);
+  </script>
 </Base>

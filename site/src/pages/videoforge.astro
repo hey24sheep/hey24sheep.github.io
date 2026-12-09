@@ -1,0 +1,336 @@
+---
+// Landing page for videoforge. Its renders carry "hey24sheep.com/videoforge" as a watermark.
+// Facts come from the videoforge repo (README.md, branding/README.md); don't add claims it doesn't make.
+import { site } from '../data/site';
+
+const repo = 'https://github.com/hey24sheep/videoforge';
+// Copies of the videoforge repo's docs/media and branding files (posters: first frame of each .webp loop).
+const media = '/media/videoforge/';
+const url = `${site.url}/videoforge`;
+const title = 'videoforge: script in, finished AI video episodes out (open source)';
+const description = 'Free, open-source AI video pipeline: turn a script into finished YouTube and Shorts episodes with open models on your own GPU or CPU.';
+const ogImage = `${site.url}${media}og.jpg`;
+const ogAlt = 'The videoforge logo and the line "Script in. Finished episodes out." over an aurora frame from the showreel.';
+const recipe = (id: string) => `${repo}/blob/main/series/showreel/${id}/episode.yaml`;
+
+const samples = [
+  { id: 'script_to_film', name: 'Script to film', tags: ['isometric', 'bf_emma', 'piano + drone'] },
+  { id: 'paper_fox', name: 'The paper fox', tags: ['papercraft', 'bf_isabella', 'music box'] },
+  { id: 'small_world', name: 'Small world', tags: ['hyper-real macro', 'bm_lewis', 'minimal arpeggio'] },
+  { id: 'ink_rain', name: 'Ink & rain', tags: ['ink wash', '2 voices', 'koto'] },
+  { id: 'deep_blue', name: 'Deep blue', tags: ['realistic', 'narrator + radio', 'dark pad'] },
+  { id: 'neon_market', name: 'Neon night market', tags: ['cyberpunk', 'narrator + vendor', 'synthwave'] },
+];
+
+const steps = [
+  ['Script', 'Episode YAML, script QA and blind critics'],
+  ['Voices', 'Kokoro, Chatterbox, Qwen3-TTS; every take transcribed and judged'],
+  ['Keyframes', 'Z-Image-Turbo, cast lock for consistent faces'],
+  ['AI clips', 'K6, LTX, Wan 2.2, FastWan on the CPU'],
+  ['Compose', 'GPU compositor: camera, grade, titles, captions, mix'],
+  ['Check', 'vf check: brightness dips, frozen frames, lip-sync, loudness'],
+];
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'videoforge',
+  url,
+  description,
+  image: ogImage,
+  applicationCategory: 'MultimediaApplication',
+  operatingSystem: 'Windows, Linux, macOS',
+  softwareRequirements: 'Python 3.12+, git, ffmpeg 6.1+',
+  license: 'https://www.apache.org/licenses/LICENSE-2.0',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  author: { '@type': 'Person', '@id': `${site.url}/#person`, name: site.name, url: `${site.url}/` },
+  sameAs: [repo],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="author" content={site.name} />
+    <meta name="theme-color" content="#0B0618" />
+    <link rel="icon" href={`${media}brand/favicon.ico`} sizes="any" />
+    <link rel="icon" type="image/svg+xml" href={`${media}brand/favicon.svg`} />
+    <link rel="apple-touch-icon" href={`${media}brand/apple-touch-icon.png`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="hey24sheep.com" />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@hey24sheep" />
+    <meta name="twitter:creator" content="@hey24sheep" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogAlt} />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body>
+    <header class="wrap top">
+      <img class="logo" src={`${media}brand/videoforge-logo-dark.svg`} alt="videoforge" width="160" height="30" />
+      <nav aria-label="Page">
+        <a href="#samples">Samples</a>
+        <a href="#how">How it works</a>
+        <a href="#start">Quickstart</a>
+        <a class="gh" href={repo}>★ GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="wrap hgrid">
+          <div>
+            <p class="eyebrow">Open source · Apache-2.0</p>
+            <h1>Script in.<em><span>Finished episodes out.</span></em></h1>
+            <p class="lede">videoforge turns a written script into finished YouTube and Shorts videos with open-weight models on your own machine. No paid APIs, no accounts, no uploads.</p>
+            <div class="cta">
+              <a class="btn p" href="#start">Get started</a>
+              <a class="btn s" href="#samples"><span aria-hidden="true">▶ </span>Watch samples</a>
+            </div>
+            <ul class="chips">
+              <li>16:9 · 9:16 · 4K</li>
+              <li>NVIDIA GPU or CPU</li>
+              <li>Voices · AI clips · Music</li>
+              <li>CLI · GUI · MCP</li>
+            </ul>
+          </div>
+          <figure class="reel">
+            <div class="player">
+              <video controls preload="none" playsinline width="1280" height="720" poster={`${media}showreel.jpg`} data-loop={`${media}showreel.webp`} aria-label="videoforge showreel">
+                <source src={`${media}showreel.mp4`} type="video/mp4" />
+              </video>
+              <button class="play" type="button" hidden><span><b aria-hidden="true">▶ </b>Showreel with sound · 15 s</span></button>
+            </div>
+            <figcaption>Made end to end by videoforge on one 8 GB laptop GPU: script, AI shots, original music, grade and titles. No stock footage.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="samples">
+        <div class="wrap">
+          <h2>Any look you can write down</h2>
+          <p class="sub">11 built-in style profiles, from hyper-real to papercraft, and you can add your own in <code>styles/styles.yaml</code>. Here are six, each about 10 s at 1080p, made end to end by videoforge on a CPU with its own script, voice and score. Press play for sound.</p>
+          <div class="grid">
+            {samples.map((s) => (
+              <article class="card">
+                <div class="player">
+                  <video controls preload="none" playsinline width="1920" height="1080" poster={`${media}samples/${s.id}.jpg`} data-loop={`${media}samples/${s.id}.webp`} aria-label={`${s.name}: sample video`}>
+                    <source src={`${media}samples/${s.id}.mp4`} type="video/mp4" />
+                  </video>
+                  <button class="play" type="button" hidden><span><b aria-hidden="true">▶ </b>Play with sound · 10 s</span><i class="vh"> ({s.name})</i></button>
+                </div>
+                <div class="body">
+                  <h3>{s.name}</h3>
+                  <p class="meta">{s.tags.map((t) => <span>{t}</span>)}</p>
+                  <a class="yaml" href={recipe(s.id)} aria-label={`${s.name}: episode.yaml`}>episode.yaml</a>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p class="more">More: <a href={`${media}samples/insert_coin.mp4`}><span aria-hidden="true">▶ </span>Insert coin</a> (pixel · am_puck · 8-bit chiptune) · <a href={recipe('insert_coin')} aria-label="Insert coin: episode.yaml">episode.yaml</a></p>
+        </div>
+      </section>
+
+      <section id="how">
+        <div class="wrap">
+          <h2>How it works</h2>
+          <p class="sub">Write the episode as YAML. videoforge runs every stage, checks it and caches it, so after an edit only what changed is made again. The target: a one-minute episode re-rendered in 1 to 2 minutes on a GPU.</p>
+          <ol class="pipe">
+            {steps.map(([name, text]) => (
+              <li class="step"><h3>{name}</h3><p>{text}</p></li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section class="feats-row" aria-label="Features">
+        <div class="wrap feats">
+          <div class="feat"><span aria-hidden="true">🔓</span><h3>Open models only</h3><p>Downloaded on first use. No paid APIs, no accounts, no uploads.</p></div>
+          <div class="feat"><span aria-hidden="true">⚡</span><h3>Built for 8 GB GPUs</h3><p>One heavy model at a time, a thermal guard, or the CPU alone.</p></div>
+          <div class="feat"><span aria-hidden="true">🧠</span><h3>Agent-ready</h3><p>CLI, browser GUI and an MCP server for AI agents.</p></div>
+        </div>
+      </section>
+
+      <section id="start">
+        <div class="wrap">
+          <h2>Quickstart</h2>
+          <p class="sub">Python 3.12+, git and ffmpeg 6.1+ on Windows, Linux or macOS. <code>vf setup</code> checks what this machine can run and what is missing. The first video uses the bundled demo: pictures and music, no AI models.</p>
+          <pre tabindex="0" role="region" aria-label="Quickstart commands"><span class="c"># Linux / macOS, CPU only (README Quickstart)</span>
+<span class="k">git</span> clone https://github.com/hey24sheep/videoforge.git
+<span class="k">cd</span> videoforge
+<span class="k">python3.12</span> -m venv .venv &amp;&amp; . .venv/bin/activate
+<span class="k">pip</span> install -e .                  <span class="c"># no [gpu] extra: CuPy needs an NVIDIA GPU</span>
+<span class="k">vf</span> thermal                        <span class="c"># does a temperature sensor read?</span>
+<span class="c"># no sensor (common on macOS and cloud VMs)? the guard fails closed and refuses builds; turn it off and watch temps yourself:</span>
+<span class="c">#   vf config set VF_THERMAL 0 --force</span>
+VF_RENDER_JOBS=4 <span class="k">vf</span> build series/demo/ep01 --formats short --preview    <span class="c"># ~4 min (~10.5 min with one job)</span></pre>
+          <div class="cta">
+            <a class="btn p" href={`${repo}#-quickstart`}>Read the docs</a>
+            <a class="btn s" href={repo}>View on GitHub</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <span>videoforge · code under Apache-2.0 · made by <a href="/">hey24sheep</a></span>
+      <span class="links"><a href={repo}>GitHub</a> · <a href={`${repo}#-docs`}>Docs</a> · <a href="/">hey24sheep.com</a></span>
+    </footer>
+
+    <script is:inline>
+      // With JS, a player shows its poster and a play label; the native controls appear once it starts.
+      for (const b of document.querySelectorAll('.play')) {
+        const v = b.previousElementSibling;
+        v.controls = false;
+        b.hidden = false;
+        b.addEventListener('click', () => { v.controls = true; b.remove(); v.play(); });
+      }
+      // One video plays at a time.
+      document.addEventListener('play', (e) => {
+        for (const v of document.querySelectorAll('video')) if (v !== e.target) v.pause();
+      }, true);
+      // Posters start as stills; the animated loop replaces each still once it has loaded and is on screen,
+      // unless the visitor asked for reduced motion or data saving.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
+        const io = new IntersectionObserver((entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue;
+            const v = e.target, img = new Image();
+            io.unobserve(v);
+            img.onload = () => { v.poster = img.src; };
+            img.src = v.dataset.loop;
+          }
+        }, { rootMargin: '200px' });
+        for (const v of document.querySelectorAll('video[data-loop]')) io.observe(v);
+      }
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --bg: #0b0618; --card: #140c28; --line: #2a1f48; --ink: #f3eeff; --mute: #bdb3e0;
+    --acc: oklch(0.70 0.22 305); --pink: #ff7aa2; --cyan: #1cbdf5; --gold: #f2c14e;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 Inter, system-ui, sans-serif; }
+  a { color: inherit; }
+  a:focus-visible, video:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+  code { font: 0.9em ui-monospace, Menlo, Consolas, monospace; color: var(--ink); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 28px); }
+  h1, h2, h3 { font-family: 'Chakra Petch', sans-serif; }
+
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 22px; }
+  .logo { display: block; height: 30px; width: auto; }
+  .top nav { display: flex; align-items: center; gap: 26px; font-size: 14px; color: var(--mute); }
+  .top nav a { text-decoration: none; padding-block: 4px; }
+  .top nav a:hover { color: var(--ink); }
+  .top nav .gh { border: 1px solid var(--line); padding: 8px 14px; border-radius: 10px; color: var(--ink); }
+
+  .hero { position: relative; isolation: isolate; padding: 70px 0 90px; }
+  .hero::before {
+    content: ''; position: absolute; inset: -120px 0 -160px; z-index: -1;
+    background:
+      radial-gradient(60% 50% at 70% 30%, color-mix(in oklch, var(--acc) 38%, transparent), transparent 70%),
+      radial-gradient(40% 40% at 10% 80%, #1cbdf522, transparent 70%);
+  }
+  .hgrid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+  .eyebrow { margin: 0; font: 600 13px/1 Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+  h1 { font-size: min(64px, 6.5vw); font-weight: 700; line-height: 1.02; letter-spacing: -.01em; margin: 18px 0 20px; text-wrap: balance; }
+  h1 em { display: block; text-wrap: balance; font-style: normal; }
+  h1 em span { background: linear-gradient(90deg, var(--pink), var(--acc), var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lede { font-size: 19px; color: var(--mute); max-width: 540px; margin: 0; }
+  .cta { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
+  .btn { padding: 14px 22px; border-radius: 12px; font-weight: 600; text-decoration: none; }
+  .btn.p { background: var(--acc); color: var(--bg); box-shadow: 0 10px 30px -10px var(--acc); }
+  .btn.s { border: 1px solid var(--line); }
+  .btn.s:hover { border-color: var(--acc); }
+  .chips { display: flex; gap: 10px; flex-wrap: wrap; margin: 28px 0 0; padding: 0; list-style: none; }
+  .chips li { font-size: 13px; padding: 6px 11px; border-radius: 999px; background: #ffffff0d; border: 1px solid var(--line); color: var(--mute); }
+  .reel { margin: 0; }
+  .player { position: relative; }
+  .play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 14px; border: 0; background: none; color: var(--ink); font: 500 14px Inter, sans-serif; cursor: pointer; }
+  .play[hidden] { display: none; }
+  .play b { font-weight: inherit; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .play span { padding: 9px 14px; border-radius: 10px; background: #0b0618cc; backdrop-filter: blur(6px); border: 1px solid #ffffff1f; }
+  .play:hover span { background: var(--acc); color: var(--bg); }
+  .play:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+  .reel video { border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 40px 80px -30px #000, 0 0 0 6px #ffffff06; }
+  .reel figcaption { margin-top: 14px; font-size: 14px; color: var(--mute); }
+  video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
+
+  section { padding: 80px 0; }
+  .hero + section { padding-top: 40px; }
+  .feats-row { padding-top: 0; }
+  h2 { font-size: 40px; font-weight: 700; line-height: 1.1; margin: 0 0 10px; }
+  .sub { color: var(--mute); margin: 0 0 36px; max-width: 640px; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; transition: border-color .2s; }
+  .card:hover, .card:focus-within { border-color: var(--acc); }
+  .card .body { padding: 14px 16px 16px; }
+  .card h3 { font-size: 18px; font-weight: 600; margin: 0; }
+  .meta { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 10px; }
+  .meta span { font-size: 12px; padding: 3px 8px; border-radius: 6px; background: #ffffff0a; color: var(--mute); }
+  .yaml { display: inline-block; padding-block: 5px; margin-block: -5px; font: 13px ui-monospace, Menlo, Consolas, monospace; color: var(--cyan); }
+  .more { margin: 24px 0 0; color: var(--mute); font-size: 15px; }
+  .more a { display: inline-block; padding-block: 3px; margin-block: -3px; color: var(--ink); }
+
+  .pipe { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; counter-reset: s; margin: 0; padding: 0; list-style: none; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 16px; }
+  .step::before { counter-increment: s; content: '0' counter(s); font: 700 13px 'Chakra Petch', sans-serif; color: var(--gold); }
+  .step h3 { font-size: 17px; font-weight: 600; margin: 8px 0 6px; }
+  .step p { font-size: 13.5px; color: var(--mute); margin: 0; }
+
+  .feats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .feat { padding: 24px; border-radius: 16px; background: linear-gradient(180deg, #ffffff08, transparent); border: 1px solid var(--line); }
+  .feat span { font-size: 24px; }
+  .feat h3 { font-size: 19px; font-weight: 600; margin: 10px 0 6px; }
+  .feat p { color: var(--mute); margin: 0; font-size: 15px; }
+
+  pre { margin: 0; background: #07040f; border: 1px solid var(--line); border-radius: 14px; padding: 22px; font: 14px/1.7 ui-monospace, Menlo, Consolas, monospace; color: #d9d1ff; overflow-x: auto; }
+  pre:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+  pre .c { color: #7d72a8; }
+  pre .k { color: var(--cyan); }
+
+  footer { border-top: 1px solid var(--line); padding-block: 30px; color: var(--mute); font-size: 14px; display: flex; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; }
+  footer a { display: inline-block; padding-block: 4px; margin-block: -4px; text-decoration: none; }
+  footer a:hover { color: var(--ink); text-decoration: underline; }
+
+  @media (max-width: 1000px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pipe { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 820px) {
+    .hgrid { grid-template-columns: 1fr; gap: 40px; }
+    h1 { font-size: 42px; }
+    .grid, .feats { grid-template-columns: 1fr; }
+    .pipe { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .top nav a:not(.gh) { display: none; }
+    section { padding: 56px 0; }
+    .hero { padding: 30px 0 60px; }
+    h2 { font-size: 30px; }
+    pre { padding: 16px; font-size: 13px; }
+  }
+</style>
