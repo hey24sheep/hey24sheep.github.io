@@ -1,0 +1,54 @@
+---
+// Docs index: one card per page, in sidebar order. Page texts come from the videoforge repo.
+import { getCollection } from 'astro:content';
+import Layout from '../../../layouts/Videoforge.astro';
+import DocsSearch from '../../../components/DocsSearch.astro';
+import '../../../styles/videoforge-docs.css';
+import { site } from '../../../data/site';
+import { repo, url as home } from '../../../data/videoforge';
+import { pages, docsUrl, pageUrl, commit } from '../../../data/videoforge-docs';
+
+const entries = await getCollection('docs');
+const cards = pages.map((p) => ({ ...p, description: entries.find((e) => e.id === p.slug)?.data.description ?? '' }));
+const title = 'videoforge docs · open-source AI video generator';
+const description = 'Documentation for videoforge, the open-source AI video pipeline: getting started, setup, episodes, workflow, release, and the episode, CLI and MCP references.';
+const person = { '@type': 'Person', '@id': `${site.url}/#person`, name: site.name, url: `${site.url}/` };
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'TechArticle', '@id': `${docsUrl}#article`, headline: 'videoforge docs', description, url: docsUrl,
+      mainEntityOfPage: docsUrl, inLanguage: 'en', about: { '@id': `${home}#software`, name: 'videoforge' },
+      author: person, publisher: person,
+      hasPart: cards.map((c) => ({ '@type': 'TechArticle', '@id': `${pageUrl(c.slug)}#article`, headline: c.title, url: pageUrl(c.slug) })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'hey24sheep', item: `${site.url}/` },
+        { '@type': 'ListItem', position: 2, name: 'videoforge', item: home },
+        { '@type': 'ListItem', position: 3, name: 'Docs', item: docsUrl },
+      ],
+    },
+  ],
+};
+---
+<Layout {title} {description} url={docsUrl} {structuredData} docs>
+  <main class="wrap docs-home">
+    <h1>videoforge docs</h1>
+    <p class="sub">
+      Install videoforge, write a series, render, check and release it.
+      These pages are the Markdown docs of the <a href={repo}>videoforge repo</a> at commit <a href={`${repo}/tree/${commit}/docs`}>{commit}</a>.
+      New here? Start with <a href="/videoforge/docs/getting-started">Getting started</a>.
+    </p>
+    <DocsSearch />
+    <ol class="cards">
+      {cards.map((c) => (
+        <li class="card">
+          <h2><a href={`/videoforge/docs/${c.slug}`}>{c.title}</a></h2>
+          <p>{c.description}</p>
+        </li>
+      ))}
+    </ol>
+  </main>
+</Layout>

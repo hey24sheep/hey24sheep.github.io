@@ -1,0 +1,35 @@
+/* Shared by every videoforge page (src/layouts/Videoforge.astro): colours, type, header, buttons, footer. */
+:root {
+  --bg: #0b0618; --card: #140c28; --line: #2a1f48; --ink: #f3eeff; --mute: #bdb3e0;
+  --acc: oklch(0.70 0.22 305); --pink: #ff7aa2; --cyan: #1cbdf5; --gold: #f2c14e;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 Inter, system-ui, sans-serif; }
+a { color: inherit; }
+a:focus-visible, video:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+code { font: 0.9em ui-monospace, Menlo, Consolas, monospace; color: var(--ink); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 28px); }
+.wrap.wide { max-width: 1340px; }
+h1, h2, h3 { font-family: 'Chakra Petch', sans-serif; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 22px; }
+.logo { display: block; height: 30px; width: auto; }
+.top nav { display: flex; align-items: center; gap: 26px; font-size: 14px; color: var(--mute); }
+.top nav a { text-decoration: none; padding-block: 4px; }
+.top nav a:hover, .top nav a[aria-current] { color: var(--ink); }
+.top nav .gh { border: 1px solid var(--line); padding: 8px 14px; border-radius: 10px; color: var(--ink); }
+
+.cta { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
+.btn { padding: 14px 22px; border-radius: 12px; font-weight: 600; text-decoration: none; }
+.btn.p { background: var(--acc); color: var(--bg); box-shadow: 0 10px 30px -10px var(--acc); }
+.btn.s { border: 1px solid var(--line); }
+.btn.s:hover { border-color: var(--acc); }
+
+footer { border-top: 1px solid var(--line); padding-block: 30px; color: var(--mute); font-size: 14px; display: flex; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; }
+footer a { display: inline-block; padding-block: 4px; margin-block: -4px; text-decoration: none; }
+footer a:hover { color: var(--ink); text-decoration: underline; }
+
+@media (max-width: 820px) {
+  .top nav a:not(.gh) { display: none; }
+}

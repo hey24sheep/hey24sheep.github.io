@@ -1,0 +1,33 @@
+---
+// Search over the docs pages, from the Pagefind index that `npm run build` writes to dist/pagefind.
+// The index and its script load on the first keystroke; there is no search in `astro dev`.
+---
+<div class="search" role="search">
+  <label class="vh" for="docs-q">Search the docs</label>
+  <input id="docs-q" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false" />
+  <ol class="hits" aria-live="polite" hidden></ol>
+</div>
+<script is:inline>
+  (() => {
+    const q = document.getElementById('docs-q'), hits = q.nextElementSibling;
+    const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+    let pagefind;
+    q.addEventListener('input', async () => {
+      const term = q.value.trim();
+      let html = '';
+      if (term) {
+        pagefind ??= await import('/pagefind/pagefind.js');
+        const search = await pagefind.debouncedSearch(term, {}, 150);
+        if (search === null) return; // a newer keystroke took over
+        const pages = await Promise.all(search.results.slice(0, 8).map((r) => r.data()));
+        html = pages.map((d) => {
+          const hit = d.sub_results?.[0] ?? d;
+          const where = hit.title && hit.title !== d.meta.title ? ` › ${esc(hit.title)}` : '';
+          return `<li><a href="${hit.url.replace(/\.html(?=#|$)/, '')}"><b>${esc(d.meta.title)}${where}</b><span>${hit.excerpt}</span></a></li>`;
+        }).join('') || '<li class="none">No results</li>';
+      }
+      hits.innerHTML = html;
+      hits.hidden = !html;
+    });
+  })();
+</script>

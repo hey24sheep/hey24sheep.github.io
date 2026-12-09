@@ -1,0 +1,106 @@
+---
+// One videoforge docs page, rendered from the videoforge repo's Markdown (src/content.config.ts).
+import { getCollection, render } from 'astro:content';
+import Layout from '../../../layouts/Videoforge.astro';
+import DocsSearch from '../../../components/DocsSearch.astro';
+import '../../../styles/videoforge-docs.css';
+import { site } from '../../../data/site';
+import { repo, url as home } from '../../../data/videoforge';
+import { pages, docsUrl, pageUrl, commit } from '../../../data/videoforge-docs';
+
+export async function getStaticPaths() {
+  return (await getCollection('docs')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const { slug, title, file, description } = entry.data;
+const i = pages.findIndex((p) => p.slug === slug);
+const [prev, next] = [pages[i - 1], pages[i + 1]];
+const url = pageUrl(slug);
+const person = { '@type': 'Person', '@id': `${site.url}/#person`, name: site.name, url: `${site.url}/` };
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'TechArticle', '@id': `${url}#article`, headline: title, description, url, mainEntityOfPage: url,
+      inLanguage: 'en', isPartOf: { '@id': `${docsUrl}#article` }, about: { '@id': `${home}#software`, name: 'videoforge' },
+      author: person, publisher: person, isBasedOn: `${repo}/blob/${commit}/${file}`,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'hey24sheep', item: `${site.url}/` },
+        { '@type': 'ListItem', position: 2, name: 'videoforge', item: home },
+        { '@type': 'ListItem', position: 3, name: 'Docs', item: docsUrl },
+        { '@type': 'ListItem', position: 4, name: title, item: url },
+      ],
+    },
+  ],
+};
+---
+<Layout title={`${title} · videoforge docs`} {description} {url} ogType="article" {structuredData} docs wide>
+  <div class="wrap wide docs">
+    <aside class="side">
+      <button class="menu" type="button" aria-expanded="false" aria-controls="side-body" hidden>Docs menu<span>{title}</span></button>
+      <div class="side-body" id="side-body">
+        <DocsSearch />
+        <nav aria-label="Docs">
+          <ol>
+            <li><a href="/videoforge/docs/">Overview</a></li>
+            {pages.map((p) => <li><a href={`/videoforge/docs/${p.slug}`} aria-current={p.slug === slug ? 'page' : undefined}>{p.title}</a></li>)}
+          </ol>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="doc">
+      <div class="prose" data-pagefind-body data-pagefind-meta={`title:${title}`}>
+        <Content />
+      </div>
+      <p class="doc-foot">
+        <a href={`${repo}/blob/main/${file}`}>Edit on GitHub</a>
+        <span>From <a href={`${repo}/blob/${commit}/${file}`}>{file}</a> at {commit}</span>
+      </p>
+      <nav class="pager" aria-label="Previous and next page">
+        {prev && <a class="prev" href={`/videoforge/docs/${prev.slug}`}><span>Previous</span>{prev.title}</a>}
+        {next && <a class="next" href={`/videoforge/docs/${next.slug}`}><span>Next</span>{next.title}</a>}
+      </nav>
+    </main>
+
+    <nav class="toc" aria-label="On this page">
+      <p>On this page</p>
+      <ol>{headings.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+    </nav>
+  </div>
+
+  <script is:inline>
+    // Phones: the sidebar folds into the "Docs menu" button.
+    const side = document.querySelector('.side'), menu = side.querySelector('.menu');
+    side.classList.add('js');
+    menu.hidden = false;
+    menu.addEventListener('click', () => menu.setAttribute('aria-expanded', side.classList.toggle('open')));
+    // Tables wider than the page scroll in their box; those get keyboard focus so they can be scrolled.
+    document.querySelectorAll('.table').forEach((t, n) => {
+      if (t.scrollWidth <= t.clientWidth) return;
+      t.tabIndex = 0;
+      t.setAttribute('role', 'region');
+      t.setAttribute('aria-label', `Table ${n + 1}, scrolls sideways`);
+    });
+    // A copy button on every code block.
+    for (const pre of document.querySelectorAll('.prose pre')) {
+      const box = document.createElement('div'), b = document.createElement('button');
+      box.className = 'code';
+      pre.before(box);
+      box.append(pre, b);
+      b.type = 'button';
+      b.className = 'copy';
+      b.textContent = 'Copy';
+      b.addEventListener('click', async () => {
+        await navigator.clipboard.writeText(pre.innerText);
+        b.textContent = 'Copied';
+        setTimeout(() => { b.textContent = 'Copy'; }, 1500);
+      });
+    }
+  </script>
+</Layout>

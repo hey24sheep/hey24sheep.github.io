@@ -1,0 +1,81 @@
+---
+// Page shell for /videoforge and /videoforge/docs: head tags, header, footer and shared styles.
+import '../styles/fonts.css';
+import '../styles/videoforge.css';
+import { site } from '../data/site';
+import { repo, url as home, media } from '../data/videoforge';
+import { docsUrl } from '../data/videoforge-docs';
+
+interface Props {
+  title: string;
+  description: string;
+  url: string;
+  socialTitle?: string;
+  ogType?: 'website' | 'article';
+  structuredData: object;
+  docs?: boolean;
+  wide?: boolean;
+}
+const { title, description, url, socialTitle = title, ogType = 'website', structuredData, docs = false, wide = false } = Astro.props;
+const wrap = wide ? 'wrap wide' : 'wrap';
+const ogImage = `${site.url}${media}og.jpg`;
+const ogAlt = 'The videoforge logo and the line "Script in. Finished episodes out." over an aurora frame from the showreel.';
+// Section links stay plain #anchors on the landing page and point back to it from the docs.
+const at = url === home ? '' : '/videoforge';
+const docsPath = new URL(docsUrl).pathname;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="author" content={site.name} />
+    <meta name="theme-color" content="#0B0618" />
+    <link rel="icon" href={`${media}brand/favicon.ico`} sizes="any" />
+    <link rel="icon" type="image/svg+xml" href={`${media}brand/favicon.svg`} />
+    <link rel="apple-touch-icon" href={`${media}brand/apple-touch-icon.png`} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="hey24sheep.com" />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={socialTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@hey24sheep" />
+    <meta name="twitter:creator" content="@hey24sheep" />
+    <meta name="twitter:title" content={socialTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogAlt} />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body>
+    <header class={`${wrap} top`}>
+      <a href="/videoforge"><img class="logo" src={`${media}brand/videoforge-logo-dark.svg`} alt="videoforge" width="160" height="30" /></a>
+      <nav aria-label="Site">
+        <a href={`${at}#samples`}>Samples</a>
+        <a href={`${at}#how`}>How it works</a>
+        <a href={`${at}#start`}>Quickstart</a>
+        <a href={docsPath} aria-current={docs ? 'true' : undefined}>Docs</a>
+        <a class="gh" href={repo}>★ GitHub</a>
+      </nav>
+    </header>
+
+    <slot />
+
+    <footer class={wrap}>
+      <span>videoforge · code under Apache-2.0 · made by <a href="/">hey24sheep</a></span>
+      <span class="links"><a href={repo}>GitHub</a> · <a href={docsPath}>Docs</a> · <a href="/">hey24sheep.com</a></span>
+    </footer>
+  </body>
+</html>
