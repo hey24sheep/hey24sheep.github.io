@@ -126,13 +126,15 @@ const oss: Item[] = rows(/open source/i).map((r) => {
   const repo = main ? repoFor(main.url) : undefined;
   const stars = repo?.stargazers_count ?? -1;
   const forks = repo?.forks_count ?? 0;
+  const name = r.project?.text ?? '';
+  const page = site.pages[name.toLowerCase()];
   return {
     rarity: stars >= 100 ? 'Legendary' : stars >= 10 ? 'Rare' : 'Common',
-    name: r.project?.text ?? '',
+    name,
     desc: r.about?.text ?? '',
     meta: [stars >= 0 && `★ ${stars}`, forks > 1 && `${forks} forks`, repo?.language].filter(Boolean).join(' · '),
     stars,
-    links: [...(main ? [{ label: main.url.includes('github.com') ? 'GitHub' : 'Visit', url: main.url }] : []), ...(r.links?.links ?? [])],
+    links: [...(main ? [{ label: main.url.includes('github.com') ? 'GitHub' : 'Visit', url: main.url }] : []), ...(page ? [{ label: 'Website', url: page }] : []), ...(r.links?.links ?? [])],
   };
 });
 const projectRow = (r: Row, rarity: (role: string) => Rarity): Item => {

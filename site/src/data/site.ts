@@ -12,6 +12,8 @@ export const site = {
   focus: 'cloud architecture, Azure, .NET and Flutter',
   expertise: ['Software architecture', 'Cloud architecture', 'Microsoft Azure', '.NET', 'C#', 'Database design', 'Azure DevOps', 'Flutter', 'Engineering leadership', 'Security research'],
   base: 'Delhi, IN',
+  // Open source items that also have a page on this site (README name → path), linked from the inventory card.
+  pages: { videoforge: '/videoforge' } as Record<string, string>,
   // Shown if the GitHub API can't be reached at build time.
   fallbackStars: 175,
 };
