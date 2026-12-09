@@ -2,9 +2,9 @@ import { defineConfig } from 'astro/config';
 
 export default defineConfig({
   site: 'https://hey24sheep.com',
+  // page.astro builds page.html, so GitHub Pages serves /videoforge without a redirect to /videoforge/.
+  build: { format: 'preserve' },
   redirects: {
     '/projects': '/#inventory',
-    // Printed as a watermark on every videoforge render.
-    '/videoforge': 'https://github.com/hey24sheep/videoforge',
   },
 });
