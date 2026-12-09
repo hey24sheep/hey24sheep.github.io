@@ -1,6 +1,7 @@
 ---
 // Landing page for videoforge. Its renders carry "hey24sheep.com/videoforge" as a watermark.
 // Facts come from the videoforge repo (README.md, branding/README.md); don't add claims it doesn't make.
+import '../styles/fonts.css';
 import { site } from '../data/site';
 
 const repo = 'https://github.com/hey24sheep/videoforge';
@@ -80,9 +81,6 @@ const structuredData = {
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={ogAlt} />
     <link rel="sitemap" href="/sitemap.xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" />
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
   <body>
@@ -101,7 +99,7 @@ const structuredData = {
         <div class="wrap hgrid">
           <div>
             <p class="eyebrow">Open source · Apache-2.0</p>
-            <h1>Script in.<em><span>Finished episodes out.</span></em></h1>
+            <h1>Script in. <em><span>Finished episodes out.</span></em></h1>
             <p class="lede">videoforge turns a written script into finished YouTube and Shorts videos with open-weight models on your own machine. No paid APIs, no accounts, no uploads.</p>
             <div class="cta">
               <a class="btn p" href="#start">Get started</a>
@@ -174,9 +172,17 @@ const structuredData = {
       <section id="start">
         <div class="wrap">
           <h2>Quickstart</h2>
-          <p class="sub">Python 3.12+, git and ffmpeg 6.1+ on Windows, Linux or macOS. <code>vf setup</code> checks what this machine can run and what is missing. The first video uses the bundled demo: pictures and music, no AI models.</p>
-          <pre tabindex="0" role="region" aria-label="Quickstart commands"><span class="c"># Linux / macOS, CPU only (README Quickstart)</span>
-<span class="k">git</span> clone https://github.com/hey24sheep/videoforge.git
+          <p class="sub">About 5 minutes to your first video on Windows with an NVIDIA GPU, about 10 minutes on a CPU-only machine. The first video uses the bundled demo: pictures and music, no AI models.</p>
+          <h3 class="os">Windows with an NVIDIA GPU</h3>
+          <p class="need">Windows 10/11 · NVIDIA GPU with 8 GB+ VRAM, driver 570+ · 32 GB RAM for the AI stages · Python 3.12, git and ffmpeg</p>
+          <pre tabindex="0" role="region" aria-label="Windows quickstart commands"><span class="k">git</span> clone https://github.com/hey24sheep/videoforge.git
+<span class="k">cd</span> videoforge
+<span class="k">py</span> -3.12 -m pip install -e ".[gpu]"      <span class="c"># no NVIDIA GPU? leave out [gpu]</span>
+<span class="k">vf</span> setup                                  <span class="c"># what this machine can run, what is missing</span>
+<span class="k">vf</span> build series/demo/ep01 --formats short --preview    <span class="c"># first video, ~10 s on the GPU</span></pre>
+          <h3 class="os">Linux / macOS, CPU only</h3>
+          <p class="need">Python 3.12+, git and ffmpeg 6.1+</p>
+          <pre tabindex="0" role="region" aria-label="Linux and macOS quickstart commands"><span class="k">git</span> clone https://github.com/hey24sheep/videoforge.git
 <span class="k">cd</span> videoforge
 <span class="k">python3.12</span> -m venv .venv &amp;&amp; . .venv/bin/activate
 <span class="k">pip</span> install -e .                  <span class="c"># no [gpu] extra: CuPy needs an NVIDIA GPU</span>
@@ -265,7 +271,8 @@ VF_RENDER_JOBS=4 <span class="k">vf</span> build series/demo/ep01 --formats shor
   .btn.p { background: var(--acc); color: var(--bg); box-shadow: 0 10px 30px -10px var(--acc); }
   .btn.s { border: 1px solid var(--line); }
   .btn.s:hover { border-color: var(--acc); }
-  .chips { display: flex; gap: 10px; flex-wrap: wrap; margin: 28px 0 0; padding: 0; list-style: none; }
+  /* max-width keeps the four chips in two even rows instead of 3 + 1. */
+  .chips { display: flex; gap: 10px; flex-wrap: wrap; max-width: 340px; margin: 28px 0 0; padding: 0; list-style: none; }
   .chips li { font-size: 13px; padding: 6px 11px; border-radius: 999px; background: #ffffff0d; border: 1px solid var(--line); color: var(--mute); }
   .reel { margin: 0; }
   .player { position: relative; }
@@ -309,6 +316,9 @@ VF_RENDER_JOBS=4 <span class="k">vf</span> build series/demo/ep01 --formats shor
   .feat h3 { font-size: 19px; font-weight: 600; margin: 10px 0 6px; }
   .feat p { color: var(--mute); margin: 0; font-size: 15px; }
 
+  .os { font-size: 19px; font-weight: 600; margin: 0 0 4px; }
+  .need { margin: 0 0 14px; color: var(--mute); font-size: 14px; }
+  pre + .os { margin-top: 32px; }
   pre { margin: 0; background: #07040f; border: 1px solid var(--line); border-radius: 14px; padding: 22px; font: 14px/1.7 ui-monospace, Menlo, Consolas, monospace; color: #d9d1ff; overflow-x: auto; }
   pre:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
   pre .c { color: #7d72a8; }
